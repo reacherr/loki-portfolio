@@ -175,3 +175,5 @@ html:not(.js) dialog { display: block; position: static; margin: 2rem auto; heig
 html:not(.js) dialog form { display: none; }
 
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }
+
+#perf { position: fixed; left: 1rem; top: 1rem; z-index: 9; margin: 0; padding: .8rem 1rem; background: var(--ink); color: var(--chalk); font: 400 .8125rem/1.5 var(--mono); white-space: pre-wrap; pointer-events: none; }

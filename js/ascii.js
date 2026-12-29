@@ -2,7 +2,7 @@
 //   scene  -> a few samples per cell
 //   cells  -> picks the glyph whose shape best matches those samples
 //   screen -> draws glyphs at native resolution
-import { sceneFrag } from './scene.glsl.js';
+import { sceneFrag, bakeHead, bakeBody, bakePad, volumes } from './scene.glsl.js';
 
 export const CHARS = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i));
 export const glyph = (c) => c.charCodeAt(0) - 32;
@@ -19,11 +19,12 @@ uniform float uTime, uAspect;
 float hash(vec2 p){ return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453); }
 void main(){
   ivec2 c=ivec2(gl_FragCoord.xy);
-  float a[6]; float b[6]; float sa=0., sb=0., sg=0., mask=0.;
-  for(int i=0;i<6;i++){
-    vec4 s=texelFetch(uScene,ivec2(c.x*2+(i&1),c.y*3+2-(i>>1)),0);
-    a[i]=s.r; b[i]=s.g; sa+=s.r; sb+=s.g; sg+=s.b; mask+=s.a;
-  }
+  ivec2 q=ivec2(c.x*2,c.y*3);
+  vec4 s0=texelFetch(uScene,q+ivec2(0,2),0), s1=texelFetch(uScene,q+ivec2(1,2),0), s2=texelFetch(uScene,q+ivec2(0,1),0),
+       s3=texelFetch(uScene,q+ivec2(1,1),0), s4=texelFetch(uScene,q,0), s5=texelFetch(uScene,q+ivec2(1,0),0);
+  vec3 a0=vec3(s0.r,s1.r,s2.r), a1=vec3(s3.r,s4.r,s5.r), b0=vec3(s0.g,s1.g,s2.g), b1=vec3(s3.g,s4.g,s5.g);
+  vec4 sum=s0+s1+s2+s3+s4+s5;
+  float sa=sum.r, sb=sum.g, sg=sum.b, mask=sum.a;
   vec4 ov=texelFetch(uOver,c,0);
   float ring=length((vec2(c)+.5-uWave.xy)*vec2(1.,uAspect))-uWave.z;
   if(uWave.w>0.&&abs(ring)<uWave.w){
@@ -33,16 +34,15 @@ void main(){
   }
   if(mask<2.5&&ov.r>0.){ o=vec4(ov.r-1./255.,ov.g,0.,ov.b); return; }
   if(mask<.5){ o=vec4(0); return; }
-  float ink=0.; float v[6]; float tot=0.;
-  if(sg>sa+sb){ ink=2.; for(int i=0;i<6;i++) v[i]=1.; tot=sg; }
-  else if(sa>=sb){ for(int i=0;i<6;i++) v[i]=a[i]; tot=sa; }
-  else { ink=1.; for(int i=0;i<6;i++) v[i]=b[i]; tot=sb; }
+  float ink=0., tot; vec3 v, w;
+  if(sg>sa+sb){ ink=2.; v=w=vec3(1); tot=sg; }
+  else if(sa>=sb){ v=a0; w=a1; tot=sa; }
+  else { ink=1.; v=b0; w=b1; tot=sb; }
   float best=1e9; int id=0;
-  for(int g=0;g<95;g++){
-    vec3 u=texelFetch(uGlyphs,ivec2(g,0),0).rgb, w=texelFetch(uGlyphs,ivec2(g,1),0).rgb;
-    float d=0.,e;
-    e=v[0]-u.r; d+=e*e; e=v[1]-u.g; d+=e*e; e=v[2]-u.b; d+=e*e;
-    e=v[3]-w.r; d+=e*e; e=v[4]-w.g; d+=e*e; e=v[5]-w.b; d+=e*e;
+  int count=textureSize(uGlyphs,0).x;
+  for(int g=0;g<count;g++){
+    vec3 x=v-texelFetch(uGlyphs,ivec2(g,0),0).rgb, y=w-texelFetch(uGlyphs,ivec2(g,1),0).rgb;
+    float d=dot(x,x)+dot(y,y);
     if(d<best){ best=d; id=g; }
   }
   o=vec4(float(id)/255.,ink/255.,tot/6.,1.);
@@ -108,21 +108,80 @@ export class Ascii {
     this.gl = gl;
     this.canvas = canvas;
     this.colors = Object.fromEntries(Object.entries(colors).map(([k, v]) => [k, rgb(v)]));
-    this.programs = [sceneFrag, CELLS, SCREEN].map((f) => program(gl, f));
     this.parallel = gl.getExtension('KHR_parallel_shader_compile');
+    // Half-float volumes where they can be rendered to; otherwise 8-bit over a shorter range.
+    this.float = !!(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'));
+    this.scale = this.float ? 1 : 0.7;
+    this.times = {};
     gl.bindVertexArray(gl.createVertexArray());
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    this.volumes = {};
+    for (const k of Object.keys(volumes)) this.volumes[k] = this.emptyVolume();
   }
 
-  // Resolves once shaders are compiled, without blocking the page where the browser allows it.
-  async ready() {
+  // Compiles without blocking the page where the browser allows it.
+  async compile(name, frag) {
     const { gl, parallel } = this;
-    if (parallel) {
-      while (!this.programs.every((p) => gl.getProgramParameter(p, parallel.COMPLETION_STATUS_KHR))) {
-        await new Promise((r) => setTimeout(r, 30));
+    const t0 = performance.now();
+    const p = program(gl, frag);
+    await new Promise((r) => setTimeout(r));
+    if (parallel) while (!gl.getProgramParameter(p, parallel.COMPLETION_STATUS_KHR)) await new Promise((r) => setTimeout(r, 15));
+    const u = finish(gl, p);
+    this.times[name] = Math.round(performance.now() - t0);
+    return [p, u];
+  }
+
+  // Enough to draw the gamepad intro.
+  async ready() {
+    const pad = this.bake('pad', bakePad);
+    const main = await Promise.all([this.compile('scene', sceneFrag), this.compile('cells', CELLS), this.compile('screen', SCREEN)]);
+    await pad;
+    this.programs = main.map((m) => m[0]);
+    this.u = main.map((m) => m[1]);
+  }
+
+  // The bust, which loads while the intro plays.
+  async bust() {
+    await Promise.all([this.bake('body', bakeBody), this.bake('head', bakeHead)]);
+  }
+
+  emptyVolume(size = [1, 1, 1]) {
+    const { gl } = this;
+    const t = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE7);
+    gl.bindTexture(gl.TEXTURE_3D, t);
+    gl.texStorage3D(gl.TEXTURE_3D, 1, this.float ? gl.RGBA16F : gl.RGBA8, ...size);
+    for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_3D, k, gl.LINEAR);
+    for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T, gl.TEXTURE_WRAP_R]) gl.texParameteri(gl.TEXTURE_3D, k, gl.CLAMP_TO_EDGE);
+    return t;
+  }
+
+  async bake(name, frag) {
+    const { gl } = this;
+    const { c, h, size } = volumes[name];
+    const [p, u] = await this.compile(`bake ${name}`, frag);
+    const tex = this.emptyVolume(size);
+    const fbo = gl.createFramebuffer();
+    for (let z = 0; z < size[2]; ) {
+      // a few slices at a time, so the intro keeps moving
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+      gl.viewport(0, 0, size[0], size[1]);
+      gl.useProgram(p);
+      gl.uniform3fv(u.uC, c);
+      gl.uniform3fv(u.uH, h);
+      gl.uniform3fv(u.uSize, size);
+      gl.uniform1f(u.uScale, this.scale);
+      for (const end = Math.min(size[2], z + 24); z < end; z++) {
+        gl.framebufferTextureLayer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, tex, 0, z);
+        gl.uniform1f(u.uZ, z);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
+      await new Promise((r) => setTimeout(r));
     }
-    this.u = this.programs.map((p) => finish(gl, p));
+    gl.deleteFramebuffer(fbo);
+    gl.deleteProgram(p);
+    gl.deleteTexture(this.volumes[name]);
+    this.volumes[name] = tex;
   }
 
   texture(old, w, h, data = null) {
@@ -221,10 +280,10 @@ export class Ascii {
     this.glyphs = this.texture(this.glyphs, 95, 2, data);
   }
 
-  bind(unit, tex, loc) {
+  bind(unit, tex, loc, kind = this.gl.TEXTURE_2D) {
     const { gl } = this;
     gl.activeTexture(gl.TEXTURE0 + unit);
-    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.bindTexture(kind, tex);
     gl.uniform1i(loc, unit);
   }
 
@@ -239,6 +298,11 @@ export class Ascii {
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.scene.fbo);
     gl.viewport(0, 0, this.scene.w, this.scene.h);
     gl.useProgram(ps);
+    this.bind(4, this.volumes.head, us.uHead, gl.TEXTURE_3D);
+    this.bind(5, this.volumes.body, us.uBody, gl.TEXTURE_3D);
+    this.bind(6, this.volumes.pad, us.uPad, gl.TEXTURE_3D);
+    gl.uniform1f(us.uScale, this.scale);
+    gl.uniform1i(us.uSteps, 80);
     gl.uniform2f(us.uCenter, s.x * sx, this.scene.h - s.y * sy);
     gl.uniform2f(us.uUnit, s.unit * sx, s.unit * sy);
     gl.uniformMatrix3fv(us.uHeadR, false, s.headR);

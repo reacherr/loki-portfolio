@@ -13,11 +13,26 @@
 <meta property="og:image" content="https://lokiwhooo.dev/assets/img/og.jpg">
 <link rel="canonical" href="https://lokiwhooo.dev/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/controller.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/controller-180.png">
 <link rel="preload" href="assets/fonts/martian-mono-standard.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/anybody-standard.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="js/ascii.js">
+<link rel="modulepreload" href="js/scene.glsl.js">
+<link rel="modulepreload" href="js/graph.js">
+<link rel="modulepreload" href="js/windows.js">
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add('js', 'intro-on')</script>
+<script>
+  document.documentElement.classList.add('js', 'intro-on');
+  // Never make anyone wait on the graphics: after 6 seconds the menu goes up regardless.
+  addEventListener('DOMContentLoaded', () => setTimeout(() => {
+    const stage = document.getElementById('stage');
+    if (stage.classList.contains('shown-stage')) return;
+    stage.classList.add('shown-stage');
+    document.documentElement.classList.add('plain');
+    document.documentElement.classList.remove('intro-on');
+  }, 6000));
+</script>
 <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -75,7 +90,7 @@
   <header><h2 id="t-about">About</h2><form method="dialog"><button aria-label="Close About">Close</button></form></header>
   <div class="scroll" tabindex="-1" autofocus>
     <div class="intro">
-      <img src="assets/img/loki.webp" width="679" height="884" alt="Lokendra at his desk, wearing headphones and looking off to one side">
+      <img src="assets/img/loki.webp" width="679" height="884" loading="lazy" alt="Lokendra at his desk, wearing headphones and looking off to one side">
       <div>
         <p class="lead">I’m Lokendra, or Loki. I build gameplay in Unreal Engine, mostly in Blueprints.</p>
         <p>I’ve spent more than two years on action RPGs, AI companions and interactive stories. I want the games I work on to be fun while you’re playing and memorable after you stop.</p>
@@ -97,7 +112,7 @@
 <dialog id="thugging" aria-labelledby="t-thugging">
   <header><h2 id="t-thugging">THUGGING</h2><form method="dialog"><button aria-label="Close THUGGING">Close</button></form></header>
   <div class="scroll" tabindex="-1" autofocus>
-    <div class="video" id="trailer" data-yt="k5id9WYcbRw" data-title="THUGGING early access trailer"><img src="assets/img/thugging-poster.webp" width="1278" height="801" alt="A character standing at a neon-lit night food stall called El Loro Loco"></div>
+    <div class="video" id="trailer" data-yt="k5id9WYcbRw" data-title="THUGGING early access trailer"><img src="assets/img/thugging-poster.webp" width="1278" height="801" loading="lazy" alt="A character standing at a neon-lit night food stall called El Loro Loco"></div>
     <p class="lead">A third-person shooter I made with Nik Henrich. It’s out on Steam in Early Access, and it’s free.</p>
     <p>We started from Unreal’s third-person foundation and rebuilt it with our own mechanics, levels and features. I worked on the design, from the core concept and player experience to the levels, and programmed gameplay in Blueprints.</p>
     <p class="go"><a class="btn" href="https://store.steampowered.com/app/3883250/THUGGING/" target="_blank" rel="noopener">Play on Steam</a></p>
@@ -117,7 +132,7 @@
   <header><h2 id="t-projects">Projects</h2><form method="dialog"><button aria-label="Close Projects">Close</button></form></header>
   <div class="scroll" tabindex="-1" autofocus>
     <article id="tnc">
-      <div class="video" data-yt="Zi7oOVkiEEw" data-title="The Netcode Conflict trailer"><img src="assets/img/tnc.webp" width="1120" height="630" alt="Title card for The Netcode Conflict over a ruined, foggy city"></div>
+      <div class="video" data-yt="Zi7oOVkiEEw" data-title="The Netcode Conflict trailer"><img src="assets/img/tnc.webp" width="1120" height="630" loading="lazy" alt="Title card for The Netcode Conflict over a ruined, foggy city"></div>
       <div class="about"><h3>The Netcode Conflict</h3><p>Gameplay programmer</p></div>
       <div class="did"><p>Built an AI drone that follows the player and adds to the way the game plays.</p><p>Reworked the crafting system with better mesh replacement, so crafted items look right and work as they should.</p></div>
     </article>

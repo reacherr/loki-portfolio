@@ -43,6 +43,12 @@ const windows = initWindows({
   },
 });
 
+// The menu with his photo: used when the graphics can't run, and while they are slow to start.
+function plain() {
+  root.classList.add('plain');
+  showStage();
+}
+
 const showStage = () => {
   stage.classList.add('shown-stage');
   root.classList.remove('intro-on');
@@ -61,6 +67,11 @@ async function start() {
     uDarkInk: color('--ink'), uAccent: color('--signal'),
   });
   await ascii.ready();
+  let bust = false;
+  const loading = ascii.bust().then(() => {
+    bust = true;
+    if (new URLSearchParams(location.search).has('perf')) report(ascii);
+  });
 
   let W, H, cx, cy, unit;
   let coarse = 1; // grows if the GPU can't keep up
@@ -80,7 +91,8 @@ async function start() {
     clearTimeout(pending);
     pending = setTimeout(layout, 60);
   });
-  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); location.reload(); });
+  let lost = false;
+  canvas.addEventListener('webglcontextlost', () => { lost = true; plain(); });
 
   // Where he is looking
   const look = { x: cx, y: cy, at: -1e9 };
@@ -105,11 +117,14 @@ async function start() {
   let blinkAt = -1;
   let squint = 0;
 
-  const skipIntro = reduced || location.hash.length > 1;
+  const skipIntro = reduced || location.hash.length > 1 || root.classList.contains('plain');
+  if (skipIntro) await loading;
+  loading.catch((err) => { lost = true; console.error(err); plain(); });
   let t = skipIntro ? 99 : 0;
-  if (skipIntro) showStage();
+  if (skipIntro) { root.classList.remove('plain'); showStage(); }
   else root.classList.add('intro-on');
-  const skip = () => { if (t < STRIKE) t = STRIKE; };
+  let hurry = false;
+  const skip = () => { hurry = true; };
   addEventListener('keydown', skip);
   addEventListener('pointerdown', (e) => {
     if (t < STRIKE) return skip();
@@ -137,8 +152,16 @@ async function start() {
     const raw = (now - prev) / 1000;
     prev = now;
     const dt = Math.min(raw, 0.05);
-    t += Math.min(raw, 0.12) * speed;
     const clock = now / 1000;
+    if (lost) return;
+    t += Math.min(raw, 0.12) * speed;
+    if (t < STRIKE && bust && hurry) t = STRIKE;
+    if (!bust && t > 2.2) { t -= 1.12; pressed = -1; } // keep tapping buttons until the head is ready
+    if (root.classList.contains('plain') && bust) { // the menu went up without him; bring him in quietly
+      root.classList.remove('plain');
+      t = 99;
+      shown = true;
+    }
 
     if (raw < 0.2 && t > STRIKE + 3 && document.hasFocus()) {
       timing.sum += raw;
@@ -168,10 +191,10 @@ async function start() {
       return Math.max(ease(span(t, s, s + 0.07)) * (1 - ease(span(t, s + 0.2, s + 0.36))), strike);
     });
     press.forEach((p, i) => { if (p > 0.6 && pressed < i && t < STRIKE) { pressed = i; graph.splash(hx / ascii.cellW, cy / ascii.cellH, 1.6, 4); } });
-    const padYaw = mix(-2.4, -0.28, enter) + Math.sin(t * 1.3) * 0.12 * enter - wind * 0.3;
-    const padPitch = mix(0.9, 0.12, enter) + Math.sin(t * 1.7) * 0.05 - wind * 0.55;
+    const padYaw = mix(-2.4, -0.28, enter) + Math.sin(clock * 1.3) * 0.12 * enter - wind * 0.3;
+    const padPitch = mix(0.9, 0.12, enter) + Math.sin(clock * 1.7) * 0.05 - wind * 0.55;
     const padPos = [0, mix(-3.4, 0.1, enter) + wind * 0.12, wind * -0.5];
-    const stick = [Math.sin(t * 5) * enter, Math.cos(t * 5) * enter];
+    const stick = [Math.sin(clock * 5) * enter, Math.cos(clock * 5) * enter];
 
     const morph = ease(span(t, STRIKE, STRIKE + 1.15));
     const k = span(t, STRIKE, STRIKE + 1.7);
@@ -239,12 +262,24 @@ async function start() {
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
-  windows.route();
 }
+
+// Open the site with ?perf to see startup times on a given machine.
+function report(ascii) {
+  const info = ascii.gl.getExtension('WEBGL_debug_renderer_info');
+  const el = document.createElement('pre');
+  el.id = 'perf';
+  el.textContent = [
+    `ready after ${(performance.now() / 1000).toFixed(1)}s`,
+    ...Object.entries(ascii.times).map(([k, v]) => `${k}: ${v} ms`),
+    ascii.gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : ascii.gl.RENDERER),
+  ].join('\n');
+  document.body.append(el);
+}
+
+windows.route();
 
 start().catch((err) => {
   console.error(err);
-  root.classList.add('plain');
-  showStage();
-  windows.route();
+  plain();
 });
