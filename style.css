@@ -105,10 +105,8 @@ h3 { margin: 0 0 .4rem; font: 750 1.5rem/1.1 var(--display); letter-spacing: -.0
 .video button:hover span, .video button:focus-visible span { background: var(--signal); color: var(--ink); }
 .video button:focus-visible { outline: 4px solid var(--signal); outline-offset: -4px; }
 
-#thugging > img { border-radius: 4px; margin-top: 1rem; }
-#thugging .shown { margin-top: 1rem; }
 h4 { margin: 0 0 .6rem; font: 750 1.25rem/1.1 var(--display); }
-.shown { display: grid; grid-template-columns: 5fr 6fr; gap: 2rem; align-items: end; scroll-margin-top: 2rem; }
+.shown { display: grid; grid-template-columns: 5fr 7fr; gap: 2rem; align-items: start; }
 .shown img { border-radius: 4px; }
 .shown strong { display: block; font-weight: 700; }
 
@@ -118,9 +116,21 @@ h4 { margin: 0 0 .6rem; font: 750 1.25rem/1.1 var(--display); }
 .roles { margin: 0; padding: 0; list-style: none; font: 750 clamp(1.4rem, 3.4vw, 2.3rem)/1.2 var(--display); letter-spacing: -.02em; color: var(--ground); }
 #about h3 { font: 500 1.0625rem/1.4 var(--text); letter-spacing: 0; color: var(--quiet); }
 
-.scroll article:not(.doc) { display: grid; grid-template-columns: 5fr 7fr; gap: 1.2rem 2rem; scroll-margin-top: 2rem; }
-.scroll article:not(.doc) + article { margin-top: 4rem; }
-article > .video, article > img, article > .shown { grid-column: 1 / -1; }
+/* Project lists: each project opens with a full-width title bar that stays put until the next one */
+.projects { padding: 0; }
+.projects article { display: grid; grid-template-columns: 5fr 7fr; gap: 1.5rem 2rem; padding: 0 2rem 3.5rem; }
+.projects article:last-child { min-height: 100%; align-content: start; } /* so a link to it can reach the top */
+.projects article > * { grid-column: 1 / -1; min-width: 0; }
+.projects .about { grid-column: 1; }
+.projects .did { grid-column: 2; }
+.projects article > header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; margin: 0 -2rem .5rem; padding: .5rem 2rem; background: var(--ground); color: var(--chalk); }
+.projects h3 { margin: 0; }
+.projects header p { flex: none; margin: 0; font: 500 .8125rem/1 var(--mono); font-stretch: 85%; }
+.projects article > img { border-radius: 4px; }
+.projects .video button, .projects a { scroll-margin-top: 4.5rem; }
+/* trim the black bars and caption strip baked into these posters */
+#boat .video img, #drone .video img { scale: 1.07; }
+#archviz .video img { scale: 1.19; transform-origin: 50% 16%; }
 .about p { color: var(--quiet); margin: 0; }
 .did p:last-child { margin: 0; }
 
@@ -162,7 +172,12 @@ dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
   dialog > header { padding-left: 1.2rem; cursor: default; }
   .scroll { padding: 1.2rem 1.2rem 3rem; }
   .scroll .lead { font-size: 1.3rem; }
-  #about .intro, .shown, .scroll article:not(.doc) { grid-template-columns: 1fr; }
+  #about .intro, .shown, .projects article { grid-template-columns: 1fr; }
+  .projects { padding: 0; }
+  .projects article { gap: 1.2rem; padding: 0 1.2rem 2.8rem; }
+  .projects article > header { min-height: 3.2rem; margin: 0 -1.2rem; padding: .5rem 1.2rem; }
+  .projects .did { grid-column: 1; }
+  .shown { gap: 1.2rem; }
   #about .intro img { width: 62%; }
   dl div { grid-template-columns: 5.5rem 1fr; }
 }
