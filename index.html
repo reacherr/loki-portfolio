@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lokendra Singh, Unreal Engine developer</title>
+<meta name="description" content="Lokendra “Loki” Singh builds gameplay and systems in Unreal Engine Blueprints. Co-developer of THUGGING, shown at Indie40 IGDC.">
+<meta name="theme-color" content="#2450c8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lokendra Singh, Unreal Engine developer">
+<meta property="og:description" content="Gameplay and systems in Unreal Engine Blueprints. Co-developer of THUGGING, shown at Indie40 IGDC.">
+<meta property="og:url" content="https://lokiwhooo.dev/">
+<meta property="og:image" content="https://lokiwhooo.dev/assets/img/og.jpg">
+<link rel="canonical" href="https://lokiwhooo.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/martian-mono-standard.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/anybody-standard.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js', 'intro-on')</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<canvas id="screen" aria-hidden="true"></canvas>
+<p id="skip">Press any key to skip</p>
+
+<main id="stage">
+  <h1><span>Lokendra</span> <span>Singh</span></h1>
+  <p class="role role-a">Unreal Engine developer</p>
+  <p class="role role-b">Blueprints, gameplay, game design</p>
+
+  <nav id="graph" aria-label="Portfolio">
+    <section class="node" data-side="left" data-anchor="0.16" style="--x:7%;--y:11%">
+      <a class="head" href="#about">About</a>
+    </section>
+    <section class="node" data-side="left" data-anchor="0" style="--x:4%;--y:27%">
+      <a class="head" href="#thugging">THUGGING</a>
+      <ul>
+        <li><a href="#thugging/trailer">Trailer</a></li>
+        <li><a href="#thugging/recognition">Recognition</a></li>
+        <li><a href="https://store.steampowered.com/app/3883250/THUGGING/" target="_blank" rel="noopener">Play on Steam</a></li>
+      </ul>
+    </section>
+    <section class="node" data-side="left" data-anchor="-0.16" style="--x:9%;--y:54%">
+      <a class="head" href="#docs">Design docs</a>
+      <ul>
+        <li><a href="#docs/skatenation-gdd">SkateNation XL</a></li>
+        <li><a href="#docs/final-over">The Final Over</a></li>
+      </ul>
+    </section>
+    <section class="node" data-side="right" data-anchor="0.1" style="--x:5%;--y:12%">
+      <a class="head" href="#projects">Projects</a>
+      <ul>
+        <li><a href="#projects/tnc">The Netcode Conflict</a></li>
+        <li><a href="#projects/yanlei">Yanlei</a></li>
+        <li><a href="#projects/skatenation">SkateNationXL</a></li>
+        <li><a href="#projects/boat">Boat system</a></li>
+        <li><a href="#projects/drone">Drone controller</a></li>
+        <li><a href="#projects/archviz">ArchViz template</a></li>
+      </ul>
+    </section>
+    <section class="node" data-side="right" data-anchor="-0.12" style="--x:9%;--y:53%">
+      <a class="head" href="#contact">Contact</a>
+      <ul>
+        <li><a href="mailto:lokendrasinghrajput2001@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/loki-b83468217" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://www.youtube.com/@loki9663" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="https://www.fab.com/sellers/Lokiwhooo" target="_blank" rel="noopener">Fab store</a></li>
+      </ul>
+    </section>
+  </nav>
+</main>
+
+<dialog id="about" aria-labelledby="t-about">
+  <header><h2 id="t-about">About</h2><form method="dialog"><button aria-label="Close About">Close</button></form></header>
+  <div class="scroll" tabindex="-1" autofocus>
+    <div class="intro">
+      <img src="assets/img/loki.webp" width="679" height="884" alt="Lokendra at his desk, wearing headphones and looking off to one side">
+      <div>
+        <p class="lead">I’m Lokendra, or Loki. I build gameplay in Unreal Engine, mostly in Blueprints.</p>
+        <p>I’ve spent more than two years on action RPGs, AI companions and interactive stories. I want the games I work on to be fun while you’re playing and memorable after you stop.</p>
+        <p>I also design levels, write design documents, and test what I build.</p>
+      </div>
+    </div>
+    <h3>Roles I take on</h3>
+    <ul class="roles">
+      <li>Unreal Engine developer</li>
+      <li>Blueprint programmer</li>
+      <li>Game designer</li>
+      <li>System programmer</li>
+      <li>Game tester</li>
+    </ul>
+    <p class="go"><a class="btn" href="#projects">See my projects</a> <a href="#contact">Get in touch</a></p>
+  </div>
+</dialog>
+
+<dialog id="thugging" aria-labelledby="t-thugging">
+  <header><h2 id="t-thugging">THUGGING</h2><form method="dialog"><button aria-label="Close THUGGING">Close</button></form></header>
+  <div class="scroll" tabindex="-1" autofocus>
+    <div class="video" id="trailer" data-yt="k5id9WYcbRw" data-title="THUGGING early access trailer"><img src="assets/img/thugging-poster.webp" width="1278" height="801" alt="A character standing at a neon-lit night food stall called El Loro Loco"></div>
+    <p class="lead">A third-person shooter I made with Nik Henrich. It’s out on Steam in Early Access, and it’s free.</p>
+    <p>We started from Unreal’s third-person foundation and rebuilt it with our own mechanics, levels and features. I worked on the design, from the core concept and player experience to the levels, and programmed gameplay in Blueprints.</p>
+    <p class="go"><a class="btn" href="https://store.steampowered.com/app/3883250/THUGGING/" target="_blank" rel="noopener">Play on Steam</a></p>
+    <img src="assets/img/thugging-driving.webp" width="1615" height="905" loading="lazy" alt="Driving a muscle car down a highway at night, speedometer reading 61 mph">
+    <div class="shown" id="recognition">
+      <img src="assets/img/thugging-igdc.webp" width="899" height="1203" loading="lazy" alt="Visitors gathered around the THUGGING booth at Indie40">
+      <div>
+        <h3>Recognition</h3>
+        <p><strong>Indie40, IGDC</strong>Shown at the India Game Developer Conference.</p>
+        <p><strong>GEM Award 2026, Anime India</strong>Nominated for Best PC Game.</p>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="projects" aria-labelledby="t-projects">
+  <header><h2 id="t-projects">Projects</h2><form method="dialog"><button aria-label="Close Projects">Close</button></form></header>
+  <div class="scroll" tabindex="-1" autofocus>
+    <article id="tnc">
+      <div class="video" data-yt="Zi7oOVkiEEw" data-title="The Netcode Conflict trailer"><img src="assets/img/tnc.webp" width="1120" height="630" alt="Title card for The Netcode Conflict over a ruined, foggy city"></div>
+      <div class="about"><h3>The Netcode Conflict</h3><p>Gameplay programmer</p></div>
+      <div class="did"><p>Built an AI drone that follows the player and adds to the way the game plays.</p><p>Reworked the crafting system with better mesh replacement, so crafted items look right and work as they should.</p></div>
+    </article>
+    <article id="yanlei">
+      <div class="video" data-yt="sQEWkcVSrhQ" data-title="Yanlei teaser"><img src="assets/img/yanlei.webp" width="1120" height="630" loading="lazy" alt="Yanlei gameplay: glowing pillars in a red cavern"></div>
+      <div class="about"><h3>Yanlei</h3><p>RPG, gameplay programmer</p></div>
+      <div class="did"><p>Built on the Flexible Combat System template.</p><p>Tuned enemies and companions to react more naturally to where the player is and how they attack.</p><p>Added a wide range of enemies, each with its own look, abilities and behaviour.</p></div>
+    </article>
+    <article id="skatenation">
+      <div class="video" data-yt="5T0-XXx8ojI" data-title="SkateNationXL announcement trailer"><img src="assets/img/skatenation.webp" width="1120" height="630" loading="lazy" alt="SkateNationXL trailer: a skateboard above a city skyline"></div>
+      <div class="about"><h3>SkateNationXL</h3><p>Blueprint developer and game designer</p></div>
+      <div class="did"><p>Designed and built gameplay mechanics and interactive objects in Blueprints.</p><p>Helped plan the game and design its elements, then playtested for precision.</p><p>I also wrote its <a href="#docs/skatenation-gdd">progression document</a>.</p></div>
+    </article>
+    <article id="boat">
+      <div class="video" data-yt="iw6BakYbs5I" data-title="Boat system demo"><img src="assets/img/boat.webp" width="1120" height="630" loading="lazy" alt="First-person view from a wooden boat on a green river"></div>
+      <div class="about"><h3>Boat system</h3><p>System programmer</p></div>
+      <div class="did"><p>A physics-based boat controller with buoyancy simulation, so it moves like it’s on water.</p><p>Uses the Enhanced Input System for acceleration, steering and several camera views.</p></div>
+    </article>
+    <article id="drone">
+      <div class="video" data-yt="oKO-QWoJi5k" data-title="Drone controller demo"><img src="assets/img/drone.webp" width="1120" height="630" loading="lazy" alt="A drone flying among floating rocks in deep blue space"></div>
+      <div class="about"><h3>Drone controller</h3><p>System programmer</p></div>
+      <div class="did"><p>A UE5 drone you fly with keyboard and mouse. It moves and shoots projectiles.</p></div>
+    </article>
+    <article id="archviz">
+      <div class="video" data-yt="8k5Vh84PyqE" data-title="ArchViz template demo"><img src="assets/img/archviz.webp" width="1120" height="630" loading="lazy" alt="Car dealership interior from the ArchViz template"></div>
+      <div class="about"><h3>ArchViz template</h3><p>System programmer</p></div>
+      <div class="did"><p>A ready-to-use architectural visualisation built entirely in Blueprints.</p><p>Walk a car dealership in first person, orbit the scene, switch cameras, and change the weather and time of day from an on-screen menu.</p></div>
+    </article>
+  </div>
+</dialog>
+
+<dialog id="docs" aria-labelledby="t-docs">
+  <header><h2 id="t-docs">Design docs</h2><form method="dialog"><button aria-label="Close Design docs">Close</button></form></header>
+  <div class="scroll" tabindex="-1" autofocus>
+    <article class="doc" id="skatenation-gdd">
+      <h3>SkateNation XL</h3>
+      <p class="lead">A prototype document for how players progress.</p>
+      <ul><li>Skater profile setup</li><li>Daily login rewards</li><li>Level progression</li><li>Premium skaters</li><li>Unlockables and customisation</li></ul>
+      <p class="go"><a class="btn" href="https://drive.google.com/open?id=1HFhECL0KNNq6bYbrf-W-nskGMz-cHXoX_vpObokKKrs" target="_blank" rel="noopener">Read the document</a></p>
+    </article>
+    <article class="doc" id="final-over">
+      <h3>The Final Over</h3>
+      <p class="lead">A full game design document for a cricket game, written for a Coursera game design course.</p>
+      <ul><li>Game summary</li><li>Design pillars</li><li>Goals and features</li><li>AI and NPC logic</li><li>User interface</li><li>Player experience map</li></ul>
+      <p class="go"><a class="btn" href="https://drive.google.com/file/d/1GlP6EjOuX_QLbjBGxr-P3S2w5iPe4iyC/view" target="_blank" rel="noopener">Read the document</a></p>
+    </article>
+  </div>
+</dialog>
+
+<dialog id="contact" aria-labelledby="t-contact">
+  <header><h2 id="t-contact">Contact</h2><form method="dialog"><button aria-label="Close Contact">Close</button></form></header>
+  <div class="scroll" tabindex="-1" autofocus>
+    <p class="lead">Want to work together, or just talk about games? Reach me any of these ways.</p>
+    <p class="mail"><a href="mailto:lokendrasinghrajput2001@gmail.com">lokendrasinghrajput2001<wbr>@gmail.com</a></p>
+    <dl>
+      <div><dt>Discord</dt><dd>Loki#5557 <button class="copy" data-copy="Loki#5557">Copy</button></dd></div>
+      <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/loki-b83468217" target="_blank" rel="noopener">loki-b83468217</a></dd></div>
+      <div><dt>YouTube</dt><dd><a href="https://www.youtube.com/@loki9663" target="_blank" rel="noopener">@loki9663</a></dd></div>
+      <div><dt>Fab</dt><dd><a href="https://www.fab.com/sellers/Lokiwhooo" target="_blank" rel="noopener">Lokiwhooo</a></dd></div>
+    </dl>
+  </div>
+</dialog>
+</body>
+</html>
