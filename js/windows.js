@@ -1,4 +1,4 @@
-// Windows are native <dialog>s addressed by the URL hash: #projects or #projects/boat.
+// Windows are native <dialog>s addressed by the URL hash: #work or #personal/boat.
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const EASE = 'cubic-bezier(.16,1,.3,1)';
 
