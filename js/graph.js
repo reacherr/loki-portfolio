@@ -116,6 +116,7 @@ export class Graph {
 
   // project(side, y) gives the on-screen point of the headphone cup
   wires(a, project, dt, reveal) {
+    if (this.stacked) return; // on phones the buttons sit right below him
     for (const n of this.nodes) {
       n.hot += ((n.live ? 1 : 0) - n.hot) * Math.min(1, dt * 9);
       n.phase = (n.phase + dt * (0.16 + n.hot * 0.75)) % 1;
@@ -123,21 +124,13 @@ export class Graph {
       const { box } = n;
       const x = box.left + n.dx + this.pan;
       const y = box.top + n.dy;
-      let p3, c2;
-      let slack = 0;
-      if (this.stacked) {
-        p3 = [x + box.width / 2, y];
-        c2 = [p3[0], y - 90];
-      } else {
-        // whichever side of the node faces the head
-        const right = x + box.width / 2 < p0[0];
-        p3 = [right ? x + box.width : x, y + 22];
-        const bend = Math.max(50, Math.abs(p3[0] - p0[0]) * 0.5);
-        // a wire with almost no drop hangs slack instead of running straight
-        slack = Math.max(0, 50 - Math.abs(p3[1] - p0[1]));
-        c2 = [p3[0] + (right ? bend : -bend), p3[1] + slack];
-      }
-      const out = this.stacked ? 40 : Math.max(50, Math.abs(p3[0] - p0[0]) * 0.5);
+      // whichever side of the node faces the head
+      const right = x + box.width / 2 < p0[0];
+      const p3 = [right ? x + box.width : x, y + 22];
+      const out = Math.max(50, Math.abs(p3[0] - p0[0]) * 0.5);
+      // a wire with almost no drop hangs slack instead of running straight
+      const slack = Math.max(0, 50 - Math.abs(p3[1] - p0[1]));
+      const c2 = [p3[0] + (right ? out : -out), p3[1] + slack];
       this.curve(a, p0, [p0[0] + n.side * out, p0[1] + slack], c2, p3, n, reveal);
     }
   }
