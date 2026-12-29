@@ -150,17 +150,14 @@ dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
   h1 span, h1 span:first-child, h1 span:last-child { position: static; display: inline-block; }
   .role { bottom: auto; left: 1.3rem; right: auto; top: calc(max(1.4rem, env(safe-area-inset-top)) + clamp(2.2rem, 11.6vw, 5rem) + .7rem); }
   .role-b { display: none; }
-  #graph { position: absolute; inset: auto 1.8rem max(1.4rem, env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+  #graph { position: absolute; inset: auto 1.2rem max(1.4rem, env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
   .node { position: static; width: auto; }
   .node ul { display: none; }
   .node:nth-child(1) { order: 5; grid-column: 1 / -1; }
   .node:nth-child(2) { order: 1; } .node:nth-child(4) { order: 2; }
   .node:nth-child(3) { order: 3; } .node:nth-child(5) { order: 4; }
   .node .head { min-height: 3rem; }
-  .node[data-side] .head { flex-direction: row; justify-content: flex-start; padding: 0 .7rem; }
-  .node[data-side] .head::after { position: static; order: -1; flex: none; margin: 0 .55rem 0 0; }
-  .node[data-side=right] .head { justify-content: space-between; }
-  .node[data-side=right] .head::after { order: 1; margin: 0 0 0 .4rem; transform: scaleX(-1); }
+  .node .head::after { display: none; }
   dialog { inset: auto 0 0; width: 100vw; height: 86dvh; border-radius: 10px 10px 0 0; }
   dialog > header { padding-left: 1.2rem; cursor: default; }
   .scroll { padding: 1.2rem 1.2rem 3rem; }
@@ -169,7 +166,6 @@ dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
   #about .intro img { width: 62%; }
   dl div { grid-template-columns: 5.5rem 1fr; }
 }
-@media (max-width: 370px) { .node .head { font-size: .8125rem; } .node[data-side] .head::after { display: none; } }
 @media (max-width: 420px) { .doc ul { columns: 1; } }
 
 /* No WebGL2 or no script: a plain page with his photo */

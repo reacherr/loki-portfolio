@@ -32,7 +32,7 @@ void main(){
     float r=hash(vec2(c)+floor(uTime*24.));
     if(r<k*.9){ o=vec4((16.+floor(hash(vec2(c)*1.7+floor(uTime*24.))*78.))/255.,(r<k*.45?2.:0.)/255.,k*.6,1.); return; }
   }
-  if(ov.r>0.&&(mask<2.5||ov.a>.5)){ o=vec4(ov.r-1./255.,ov.g,0.,ov.b); return; }
+  if(mask<2.5&&ov.r>0.){ o=vec4(ov.r-1./255.,ov.g,0.,ov.b); return; }
   if(mask<.5){ o=vec4(0); return; }
   float ink=0., tot; vec3 v, w;
   if(sg>sa+sb){ ink=2.; v=w=vec3(1); tot=sg; }
@@ -354,6 +354,5 @@ export class Ascii {
     this.over[i] = id + 1;
     this.over[i + 1] = ink;
     this.over[i + 2] = alpha * 255;
-    this.over[i + 3] = this.front ? 255 : 0; // drawn over him rather than behind
   }
 }
