@@ -171,7 +171,7 @@ dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 /* No WebGL2 or no script: a plain page with his photo */
 .plain body, html:not(.js) body { overflow: auto; background: var(--ground); }
 .plain #screen, .plain #skip, html:not(.js) #screen, html:not(.js) #skip { display: none; }
-.plain #stage { background: url(assets/img/loki.webp) center / auto 70vh no-repeat; }
+.plain #stage { background: url(assets/img/loki-talk.webp) center / auto 70vh no-repeat; }
 html:not(.js) #stage { position: relative; min-height: 100vh; }
 html:not(.js) dialog { display: block; position: static; margin: 2rem auto; height: auto; }
 html:not(.js) dialog form { display: none; }
