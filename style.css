@@ -131,7 +131,7 @@ h4 { margin: 0 0 .6rem; font: 750 1.25rem/1.1 var(--display); }
 /* trim the black bars and caption strip baked into these posters */
 #boat .video img, #drone .video img { scale: 1.07; }
 #archviz .video img { scale: 1.19; transform-origin: 50% 16%; }
-.about p { color: var(--quiet); margin: 0; }
+.about p { margin: 0; font-size: 1.125rem; line-height: 1.4; font-weight: 700; text-wrap: balance; }
 .did p:last-child { margin: 0; }
 
 .doc { scroll-margin-top: 2rem; }
